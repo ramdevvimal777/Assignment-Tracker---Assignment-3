@@ -1,0 +1,58 @@
+<%- include ('partials/header') %>
+<%- include ('partials/main-nav') %>
+<main class="container my-5">
+  <div class="form-panel">
+    <h1 class="mb-4"><%= title %></h1>
+
+    <% if (error) { %>
+      <div class="alert alert-danger" role="alert">
+        <%= error %>
+      </div>
+    <% } %>
+    <form method="post" action="/assignment/add">
+        <div class="mb-3">
+            <label class="form-label" for="title">
+                Assignment Title</label>
+            <input class="form-control" type="text" id="title" name="title" maxlength="100" value="<%=assignment.title %>" required >   
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="course">
+                Course</label>
+            <input class="form-control" type="text" id="course" name="course" maxlength="80" value="<%=assignment.course %>" required >   
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="description">
+                Description - optional</label>
+            <input class="form-control" type="text" id="description" name="description" maxlength="80" value="<%=assignment.description %>" required >   
+        </div>
+        <div class="mb-4">
+            <label class="form-label" for="status">
+                Status</label>
+            <select class="form-control" type="text" id="status" name="status" required > 
+             <option value="Not Started"
+                     <%=assignment.status === 'Not Started' ? 'selected' : ''  %>
+              >
+              Not Started
+             </option>
+             <option value="In Progress"
+                     <%=assignment.status === 'In Progress' ? 'selected' : ''  %>
+              >
+              In Progress
+             </option>
+             <option value="Completed"
+                     <%=assignment.status === 'Completed' ? 'selected' : ''  %>
+              >
+              Completed
+             </option>
+            </select>
+        </div>
+        <button class="btn btn-success" type="submit">
+            Add Assignment
+        </button>
+        <a class="btn btn-outline-secondary" href="/assignments">
+            Cancel
+        </a>
+    </form>
+   </div>
+</main>
+<%- include ('partials/footer') %>

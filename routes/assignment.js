@@ -41,7 +41,7 @@ router.param('id',(req,res,next,id) => {
 /*Read: Displays all assignments*/
 router.get('/',async(req,res,next) => {
     try{
-        const Assignmentlist = await Assignment.find();
+        const AssignmentList = await Assignment.find();
         res.render('Assignments/list',{
             title:'Assignments',
             Assignmentlist

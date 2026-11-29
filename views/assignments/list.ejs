@@ -1,0 +1,57 @@
+<%- include ('partials/header') %>
+<%- include ('partials/main-nav') %>
+    <!--Main content-->
+<main class="container my-5">
+            <h1><%= title %></h1>
+            <p>
+                <a href="/assignments/add" class="btn btn-success">
+                   Add Assignment
+                </a>
+            </p>
+            <% if (AssgnmentList.length === 0){ %>
+                <p> No assignments have been added yet.</p>
+             <% } else { %>
+                <table class="table table-bordered table-striped text-center">
+                    <!--Header Row-->
+                    <thead>
+                        <tr>
+                            <th >Title</th>
+                            <th >Course</th>
+                            <th >Due Date</th>
+                            <th >Description</th>
+                            <th >Status</th>
+                            <th >Edit</th>
+                            <th >Delete</th>
+                        </tr>
+                    </thead>
+                    <!--Columns-->
+                    <tbody>
+                    <% for(let count=0;count<AssignmentList.length;count++) { %>
+                        <tr>
+                            <td ><%= AssignmentList[count].title %></td>
+                            <td ><%= AssignmentList[count].course %></td>
+                            <td ><%= AssignmentList[count].dueDate %></td>
+                            <td ><%= AssignmentList[count].description %></td>
+                            <td ><%= AssignmentList[count].status %></td>
+                            <td>
+                                <a href="/assignments/edit/<%=AssignmentList[count]._id
+                                   class="btn btn-primary">
+                                    Edit
+                                </a>
+                            </td>
+                            <td>
+                                <form method="post"
+                                        action="/assignments/delete/<%=AssignmentList[count]._id %>"
+                                        onsubmit="return confirm('Delete this assignment?');">
+                                        <button type="submit" class="btn btn-danger">
+                                            Delete
+                                        </button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% } %>
+                    </tbody>
+                </table>
+            <% } %>
+</main>
+<%- include ('partials/footer') %>
