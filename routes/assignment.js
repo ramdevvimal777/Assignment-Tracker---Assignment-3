@@ -51,6 +51,117 @@ router.get('/',async(req,res,next) => {
         next(err);
     }
 });
+/* Create: display the add form */
+router.get('/add', (req, res) => {
+  res.render('Assignments/add', {
+    title: 'Add Assignment',
+    assignment: {
+      title: '',
+      course: '',
+      dueDate: '',
+      description: '',
+      status: 'Not Started'
+    },
+    error: ''
+  });
+});
 
+/* Create: save the submitted assignment */
+router.post('/add', async (req, res, next) => {
+  const data = getFormData(req.body);
+
+  try {
+    await Assignment.create(data);
+    res.redirect(303, '/assignments');
+  } catch (error) {
+    if (error.name === 'ValidationError') {
+      return res.status(422).render('Assignments/add', {
+        title: 'Add Assignment',
+        assignment: data,
+        error: validationMessage(error)
+      });
+    }
+
+    next(error);
+  }
+});
+
+/* update: display the edit form */
+router.get('/edit/:id', async (req, res, next) => {
+  try {
+    const assignment = await Assignment.findById(req.params.id);
+
+    if (!assignment) {
+      return res.status(404).render('error', {
+        title: 'Assignment Not Found',
+        message: 'This assignment may have been deleted.'
+      });
+    }
+
+    res.render('Assignments/edit', {
+      title: 'Edit Assignment',
+      assignment,
+      error: ''
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+/* Update: save changes */
+router.post('/edit/:id', async (req, res, next) => {
+  const data = getFormData(req.body);
+
+  try {
+    const assignment = await Assignment.findByIdAndUpdate(
+      req.params.id,
+      data,
+      {
+        runValidators: true,
+        returnDocument: 'after'
+      }
+    );
+
+    if (!assignment) {
+      return res.status(404).render('error', {
+        title: 'Assignment Not Found',
+        message: 'This assignment may have been deleted.'
+      });
+    }
+
+    res.redirect(303, '/assignments');
+  } catch (error) {
+    if (error.name === 'ValidationError') {
+      return res.status(422).render('Assignments/edit', {
+        title: 'Edit Assignment',
+        assignment: {
+          ...data,
+          _id: req.params.id
+        },
+        error: validationMessage(error)
+      });
+    }
+
+    next(error);
+  }
+});
+
+/* DELETE: remove the record after the browser confirmation */
+router.post('/delete/:id', async (req, res, next) => {
+  try {
+    const assignment = await Assignment.findByIdAndDelete(req.params.id);
+
+    if (!assignment) {
+      return res.status(404).render('error', {
+        title: 'Assignment Not Found',
+        message: 'This assignment has already been deleted.'
+      });
+    }
+
+    res.redirect(303, '/assignments');
+  } catch (error) {
+    next(error);
+  }
+});
 module.exports = router;
-/*Create: Displays the add form*/
+
