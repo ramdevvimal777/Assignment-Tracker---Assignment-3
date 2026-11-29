@@ -1,11 +1,11 @@
-let express = require('express');
-let mongoose = require('mongoose');
-let Assignment = require('../models/assignment');
+const express = require('express');
+const mongoose = require('mongoose');
+const Assignment = require('../models/assignment');
 
-let router = express.Router();// connect my router with my model
+const router = express.Router();// connect my router with my model
 
 // Read only the fields that belong to an assignment
-function getFormData(body = {}){ 
+function getFormData(body = {}){
     const fields =[
             'title',
             'course',
@@ -41,19 +41,18 @@ router.param('id',(req,res,next,id) => {
 /*Read: Displays all assignments*/
 router.get('/',async(req,res,next) => {
     try{
-        const AssignmentList = await Assignment.find();
-        res.render('Assignments/list',{
+        const AssignmentList = await Assignment.find().sort({ dueDate: 1 });
+        res.render('assignments/list',{
             title:'Assignments',
-            Assignmentlist
+            AssignmentList
         });
-
     } catch (err){
         next(err);
     }
 });
 /* Create: display the add form */
 router.get('/add', (req, res) => {
-  res.render('Assignments/add', {
+  res.render('assignments/add', {
     title: 'Add Assignment',
     assignment: {
       title: '',
@@ -75,13 +74,12 @@ router.post('/add', async (req, res, next) => {
     res.redirect(303, '/assignments');
   } catch (error) {
     if (error.name === 'ValidationError') {
-      return res.status(422).render('Assignments/add', {
+      return res.status(422).render('assignments/add', {
         title: 'Add Assignment',
         assignment: data,
         error: validationMessage(error)
       });
     }
-
     next(error);
   }
 });
@@ -97,8 +95,7 @@ router.get('/edit/:id', async (req, res, next) => {
         message: 'This assignment may have been deleted.'
       });
     }
-
-    res.render('Assignments/edit', {
+    res.render('assignments/edit', {
       title: 'Edit Assignment',
       assignment,
       error: ''
@@ -121,18 +118,16 @@ router.post('/edit/:id', async (req, res, next) => {
         returnDocument: 'after'
       }
     );
-
     if (!assignment) {
       return res.status(404).render('error', {
         title: 'Assignment Not Found',
         message: 'This assignment may have been deleted.'
       });
     }
-
     res.redirect(303, '/assignments');
   } catch (error) {
     if (error.name === 'ValidationError') {
-      return res.status(422).render('Assignments/edit', {
+      return res.status(422).render('assignments/edit', {
         title: 'Edit Assignment',
         assignment: {
           ...data,
@@ -141,7 +136,6 @@ router.post('/edit/:id', async (req, res, next) => {
         error: validationMessage(error)
       });
     }
-
     next(error);
   }
 });
@@ -157,7 +151,6 @@ router.post('/delete/:id', async (req, res, next) => {
         message: 'This assignment has already been deleted.'
       });
     }
-
     res.redirect(303, '/assignments');
   } catch (error) {
     next(error);

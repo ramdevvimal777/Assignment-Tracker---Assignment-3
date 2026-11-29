@@ -1,34 +1,29 @@
 <!--navbar-->
-<nav class="navbar navbar-expand-lg navbar-dark site-nav">
+<nav class="site-nav" aria-label="Main navigation">
     <div class="container-fluid">
-        <a class="navbar-brand" href="/">Assignment Tracker</a>
-        <button class="btn-icon navbar-toggler" type="button" 
-        data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" 
-        aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-        </button>
+        <a class="site-brand" href="/">Assignment Tracker</a>
 
-        <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav ms-auto">
+        <div class="nav-menu" id="mainNavbar">
+            <ul class="site-nav-links">
             <li class="nav-item">
                 <% if (title=="Home") { %>
-                    <a class="nav-link active" aria-current="page" href="/"><i class="fa-solid fa-house"></i> Home</a>
+                    <a class="nav-link active" aria-current="page" href="/">Home</a>
                 <% } else { %>
-                    <a class="nav-link" aria-current="page" href="/"><i class="fa-solid fa-house"></i> Home</a>
+                    <a class="nav-link" href="/">Home</a>
                 <% } %>  
             </li>
             <li class="nav-item">
                 <% if (title=="Assignments") { %>
-                    <a class="nav-link active" aria-current="page" href="/assignments"><i class="fa-solid fa-house"></i> Home</a>
+                    <a class="nav-link active" aria-current="page" href="/assignments">Assignments</a>
                 <% } else { %>
-                    <a class="nav-link" aria-current="page" href="/assignments"><i class="fa-solid fa-house"></i> Home</a>
+                    <a class="nav-link" href="/assignments">Assignments</a>
                 <% } %> 
             </li>
             <li class="nav-item">
                 <% if (title=="Add Assignment") { %>
-                    <a class="nav-link active" aria-current="page" href="/assignments/add"><i class="fa-solid fa-house"></i> Home</a>
+                    <a class="nav-link active" aria-current="page" href="/assignments/add">Add Assignment</a>
                 <% } else { %>
-                    <a class="nav-link" aria-current="page" href="/assignments/add"><i class="fa-solid fa-house"></i> Home</a>
+                    <a class="nav-link" href="/assignments/add">Add Assignment</a>
                 <% } %> 
             </li>
             </ul>

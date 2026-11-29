@@ -1,1 +1,21 @@
-{"name":"assignment-tracker","version":"1.0.0","description":"Assignment tracker for INFR3120 Assignment 3","dependencies":{"bootstrap":"^5.3.9","debu":"^0.0.1-security","debug":"^4.4.3","dotenv":"^18.0.10","ejs":"^7.0.2","express":"^5.3.0","mongoose":"^9.13.1"},"devDependencies":{"nodemon":"^3.1.14"}}
+{
+  "name": "assignment-tracker",
+  "version": "1.0.0",
+  "description": "Assignment tracker for INFR3120 Assignment 3",
+  "dependencies": {
+    "bootstrap": "^5.3.9",
+    "debu": "^0.0.1-security",
+    "debug": "^4.4.3",
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  }
+}

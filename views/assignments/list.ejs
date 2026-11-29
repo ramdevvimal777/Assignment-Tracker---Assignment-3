@@ -1,5 +1,5 @@
-<%- include ('partials/header') %>
-<%- include ('partials/main-nav') %>
+<%- include ('../partials/header') %>
+<%- include ('../partials/main-nav') %>
     <!--Main content-->
 <main class="container my-5">
             <h1><%= title %></h1>
@@ -8,7 +8,7 @@
                    Add Assignment
                 </a>
             </p>
-            <% if (AssgnmentList.length === 0){ %>
+            <% if (AssignmentList.length === 0){ %>
                 <p> No assignments have been added yet.</p>
              <% } else { %>
                 <table class="table table-bordered table-striped text-center">
@@ -34,7 +34,7 @@
                             <td ><%= AssignmentList[count].description %></td>
                             <td ><%= AssignmentList[count].status %></td>
                             <td>
-                                <a href="/assignments/edit/<%=AssignmentList[count]._id
+                                <a href="/assignments/edit/<%= AssignmentList[count]._id %>"
                                    class="btn btn-primary">
                                     Edit
                                 </a>
@@ -54,4 +54,4 @@
                 </table>
             <% } %>
 </main>
-<%- include ('partials/footer') %>
+<%- include ('../partials/footer') %>

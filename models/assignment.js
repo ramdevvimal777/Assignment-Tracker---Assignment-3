@@ -35,7 +35,7 @@ let assignmentSchema = new mongoose.Schema(
     description:{
         type:String, 
         trim: true,
-        maxlength: [2000, 'Course must be 2000 characters or fewer.'],
+        maxlength: [2000, 'Description must be 2000 characters or fewer.'],
         default: ''
       },
     status: {
@@ -45,7 +45,7 @@ let assignmentSchema = new mongoose.Schema(
         required: [true, 'Status is required.']
         }
     }, {
-        Collection:"assignements"
+        collection:"assignments"
       
 });
 module.exports=mongoose.model('Assignment', assignmentSchema);

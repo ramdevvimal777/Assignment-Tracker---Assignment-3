@@ -1,5 +1,5 @@
-<%- include ('partials/header') %>
-<%- include ('partials/main-nav') %>
+<%- include ('../partials/header') %>
+<%- include ('../partials/main-nav') %>
 <main class="container my-5">
   <div class="form-panel">
     <h1 class="mb-4"><%= title %></h1>
@@ -9,31 +9,31 @@
         <%= error %>
       </div>
     <% } %>
-    <form method="post" action="/assignment/edit/<% assignment._id %>">
+    <form method="post" action="/assignments/edit/<%= assignment._id %>">
         <div class="mb-3">
             <label class="form-label" for="title">
                 Assignment Title</label>
-            <input class="form-control" type="text" id="title" name="title" maxlength="100" value="<%=assignment.title %>" required >   
+            <input class="form-control" type="text" id="title" name="title" maxlength="100" value="<%=assignment.title %>" required >
         </div>
         <div class="mb-3">
             <label class="form-label" for="course">
                 Course</label>
-            <input class="form-control" type="text" id="course" name="course" maxlength="80" value="<%=assignment.course %>" required >   
+            <input class="form-control" type="text" id="course" name="course" maxlength="80" value="<%=assignment.course %>" required >
         </div>
         <div class="mb-3">
             <label class="form-label" for="dueDate">
                 Due Date</label>
-            <input class="form-control" type="date" id="dueDate" name="dueDate"  value="<%=assignment.dueDate %>" required >   
+            <input class="form-control" type="date" id="dueDate" name="dueDate"  value="<%=assignment.dueDate %>" required >
         </div>
         <div class="mb-3">
             <label class="form-label" for="description">
                 Description - optional</label>
-            <input class="form-control" type="text" id="description" name="description" maxlength="80" value="<%=assignment.description %>" required >   
+            <input class="form-control" type="text" id="description" name="description" maxlength="2000" value="<%=assignment.description %>" >
         </div>
         <div class="mb-4">
             <label class="form-label" for="status">
                 Status</label>
-            <select class="form-control" type="text" id="status" name="status" required > 
+            <select class="form-control" id="status" name="status" required >
              <option value="Not Started"
                      <%=assignment.status === 'Not Started' ? 'selected' : ''  %>
               >
@@ -60,4 +60,4 @@
     </form>
    </div>
 </main>
-<%- include ('partials/footer') %>
+<%- include ('../partials/footer') %>

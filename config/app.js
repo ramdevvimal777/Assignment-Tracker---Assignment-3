@@ -8,7 +8,7 @@ const DB = require('./db');
 const indexRouter = require('../routes/index');
 const assignmentRouter = require('../routes/assignment');
 const app = express();
-const PORT = process.env.PORT || 3000;
+
 
 // Engine setup ie, configure ejs
 app.set('views', path.join(__dirname, '../views'));
@@ -16,6 +16,7 @@ app.set('view engine', 'ejs');
 //Read submitted HTML forms.
 app.use(express.urlencoded({ extended: false ,limit: '20kb' }));
 app.use(express.static(path.join(__dirname, '../public')));
+app.use('/bootstrap', express.static(path.join(__dirname, '../node_modules/bootstrap/dist')));
 
 app.use('/', indexRouter);
 app.use('/assignments',assignmentRouter);
@@ -29,7 +30,8 @@ app.use(function(req, res, next) {
 
 // error handler
 app.use(function(err, req, res, next) {
-  res.locals.message = err.message;
+  if (res.headersSent) return next(err);
+  res.locals.message = err.status === 404 ? err.message : 'Something went wrong. Please try again.';
   res.locals.error = req.app.get('env') === 'development' ? err : {};
 
   // render the error page
@@ -44,7 +46,7 @@ mongoDB.on('error',() => {
 mongoDB.once('open',()=> {
   console.log('Connected to your MongoDB Atlas');
   });
-mongoose.connect(DB.URL).catch(() => {
+mongoose.connect(DB.URL, { serverSelectionTimeoutMS: 10000 }).catch(() => {
     console.error('Could not connect. Check your .env and Atlas settings. ');
     process.exitCode = 1;
 });
