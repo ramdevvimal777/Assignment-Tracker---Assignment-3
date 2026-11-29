@@ -21,6 +21,11 @@
             <input class="form-control" type="text" id="course" name="course" maxlength="80" value="<%=assignment.course %>" required >   
         </div>
         <div class="mb-3">
+            <label class="form-label" for="dueDate">
+                Due Date</label>
+            <input class="form-control" type="date" id="dueDate" name="dueDate"  value="<%=assignment.dueDate %>" required >   
+        </div>
+        <div class="mb-3">
             <label class="form-label" for="description">
                 Description - optional</label>
             <input class="form-control" type="text" id="description" name="description" maxlength="80" value="<%=assignment.description %>" required >   
