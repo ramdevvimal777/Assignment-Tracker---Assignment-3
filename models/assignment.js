@@ -30,7 +30,7 @@ let assignmentSchema = new mongoose.Schema(
                 );
             },
             message:'Enter a valid due date'
-        };
+        }
     },
     description:{
         type:String, 
@@ -43,10 +43,9 @@ let assignmentSchema = new mongoose.Schema(
         enum:['Not Started', 'In Progress','Completed'],
         default: 'Not Started',
         required: [true, 'Status is required.']
-    },
-      {
+        }
+    }, {
         Collection:"assignements"
-      }
-    }
-   );
+      
+});
 module.exports=mongoose.model('Assignment', assignmentSchema);

@@ -18,7 +18,7 @@ app.use(express.urlencoded({ extended: false ,limit: '20kb' }));
 app.use(express.static(path.join(__dirname, '../public')));
 
 app.use('/', indexRouter);
-app.use('/assignment',assignmentRouter);
+app.use('/assignments',assignmentRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
@@ -43,10 +43,7 @@ mongoDB.on('error',() => {
 });
 mongoDB.once('open',()=> {
   console.log('Connected to your MongoDB Atlas');
-  app.listen(PORT, () => {
-    console.log(`Server running at http;//localhost:${PORT}`);
   });
-});
 mongoose.connect(DB.URL).catch(() => {
     console.error('Could not connect. Check your .env and Atlas settings. ');
     process.exitCode = 1;
