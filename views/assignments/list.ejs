@@ -3,11 +3,15 @@
     <!--Main content-->
 <main class="container my-5">
             <h1><%= title %></h1>
+            <% if (currentUser) { %>
             <p>
                 <a href="/assignments/add" class="btn btn-success">
                    Add Assignment
                 </a>
             </p>
+            <% } else { %>
+                <p><a href="/login">Login</a> to add, edit, or delete assignments.</p>
+            <% } %>
             <% if (AssignmentList.length === 0){ %>
                 <p> No assignments have been added yet.</p>
              <% } else { %>
@@ -20,8 +24,10 @@
                             <th >Due Date</th>
                             <th >Description</th>
                             <th >Status</th>
+                            <% if (currentUser) { %>
                             <th >Edit</th>
                             <th >Delete</th>
+                            <% } %>
                         </tr>
                     </thead>
                     <!--Columns-->
@@ -33,6 +39,8 @@
                             <td ><%= AssignmentList[count].dueDate %></td>
                             <td ><%= AssignmentList[count].description %></td>
                             <td ><%= AssignmentList[count].status %></td>
+                            <% if (currentUser) { %>
+
                             <td>
                                 <a href="/assignments/edit/<%= AssignmentList[count]._id %>"
                                    class="btn btn-primary">
@@ -48,6 +56,8 @@
                                         </button>
                                 </form>
                             </td>
+                            <% } %>
+
                         </tr>
                     <% } %>
                     </tbody>

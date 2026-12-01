@@ -170,3 +170,7 @@ pre{
 .site-nav-links li { display: inline-block; }
 .table { overflow-wrap: anywhere; }
 main { overflow-x: auto; }
+
+/* Authentication pages use block layout, without Flexbox. */
+.auth-panel { max-width: 520px; margin: auto; }
+.site-nav .logout-form { display: inline-block; margin: 0 12px; }

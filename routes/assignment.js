@@ -1,6 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const Assignment = require('../models/assignment');
+const ensureAuthenticated = require('../middleware/ensureAuthenticated');
 
 const router = express.Router();// connect my router with my model
 
@@ -50,6 +51,9 @@ router.get('/',async(req,res,next) => {
         next(err);
     }
 });
+// The listing above is public; all changes below require a login.
+router.use(ensureAuthenticated);
+
 /* Create: display the add form */
 router.get('/add', (req, res) => {
   res.render('assignments/add', {

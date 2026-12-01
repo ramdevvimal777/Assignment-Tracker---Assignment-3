@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+<%- include('../partials/main-nav') %>
+<main class="container my-5">
+  <div class="form-panel auth-panel">
+    <h1>Please Register</h1>
+    <% if (message) { %>
+      <div class="alert alert-danger" role="alert"><%= message %></div>
+    <% } %>
+    <p>Your account is created automatically when you first sign in with Google or GitHub.</p>
+    <form action="/auth/google" method="get" class="mb-3">
+      <button class="btn btn-danger w-100" type="submit" <%= oauthProviders.google ? '' : 'disabled' %>>Register with Google</button>
+    </form>
+    <% if (!oauthProviders.google) { %><p>Google sign-in is not configured yet.</p><% } %>
+    <form action="/auth/github" method="get" class="mb-3">
+      <button class="btn btn-dark w-100" type="submit" <%= oauthProviders.github ? '' : 'disabled' %>>Register with GitHub</button>
+    </form>
+    <% if (!oauthProviders.github) { %><p>GitHub sign-in is not configured yet.</p><% } %>
+    <p>Already registered? <a href="/login">Login Here</a></p>
+    <a class="btn btn-warning" href="/assignments">Cancel</a>
+  </div>
+</main>
+<%- include('../partials/footer') %>

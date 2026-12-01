@@ -25,7 +25,10 @@ var server = http.createServer(app);
  * Listen on provided port, on all network interfaces.
  */
 
-server.listen(port);
+app.locals.ready.then(() => server.listen(port)).catch(() => {
+  console.error('Cannot start: MongoDB is unavailable. Check the Atlas IP access list and MONGODB_URL.');
+  process.exit(1);
+});
 server.on('error', onError);
 server.on('listening', onListening);
 
